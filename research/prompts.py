@@ -1,8 +1,9 @@
 """The research agent's instructions.
 
 v3 is the version that passed the quality gate in lesson 4. v4 is what runs in production now: the same rules,
-plus a catalog of the company's documents (so the agent knows what exists before it searches) and a header
-with a run id and the time, which the logging team asked for.
+plus a catalog of the company's documents (so the agent knows what exists before it searches). The run id and
+the time, which the logging team asked for, go in the first user message: the system prompt must be identical
+in every run, or it cannot be read from the cache.
 
 The simulated model (LLM_BACKEND=sim) "reads" the prompt: it notices certain rules and behaves accordingly
 (README.md, section "How the simulated model reads the prompt"). Claude simply reads the prompt.
@@ -47,8 +48,8 @@ def header(run_id: str) -> str:
 
 
 def first_message(question: str, run_id: str) -> str:
-    """The first user message: the question (and, after step 2b, anything that changes from run to run)."""
-    return question
+    """The first user message: the question, then anything that changes from run to run."""
+    return f"{question}\n\n({header(run_id).strip()})"
 
 
 PROMPTS = {
@@ -62,4 +63,4 @@ ACTIVE = "v4"
 def system_prompt(version: str, run_id: str = "") -> str:
     if version not in PROMPTS:
         raise KeyError(f"no prompt version {version!r}. Known: {', '.join(PROMPTS)}")
-    return header(run_id) + PROMPTS[version]()
+    return PROMPTS[version]()
