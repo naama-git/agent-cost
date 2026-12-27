@@ -108,6 +108,7 @@ The decision
 ```
 
 **קישור להשוואת ה־experiments ב־Langfuse (אם יש מפתחות):**
+[קישור](https://cloud.langfuse.com/project/cmxpwx2ob04lgad0jbd30xmy7/experiments/results?baseline=785e7393b02d05d3&c=3b29e7e0c356cbd3&c=bb0aa5ca9f98c10d&c=f90292c747943865&c=08132495def181f2&c=77468af2bc7f6b05&c=284c3bfd4e87b270)
 
 ## חלק 5 (אתגר): שער תקציב
 
