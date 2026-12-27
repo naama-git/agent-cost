@@ -81,10 +81,31 @@
 
 הפלט של `compare_configs.py ... --max-p95 15` (העתיקי את חלק "The decision"):
 
-```
+```bash
+The decision
+  baseline                     allowed
+  cached                       allowed
+  haiku              ◆ Pareto  out: pass rate 0.80 < 0.93 − 0.03; category drop: synthesis 1.00→0.75, stale 1.00→0.50
+  opus                         out: p95 19.8s > 15.0s
+  routed                       allowed
+  cascade            ◆ Pareto  allowed
+
+→ cascade: the cheapest allowed configuration, 88% cheaper than baseline.
+
 ```
 
 איזו תצורה בחרת, כמה היא חוסכת, ומה היית בודקת לפני שמעבירים אותה לפרודקשן עם Claude אמיתי?
+
+```
+בחרתי ב־ cascade: קודם עונה Haiku, המודל הזול. הקוד בודק את התשובה, ורק אם יש בה בעיה, Sonnet עונה שוב.
+
+החיסכון: כל תשובה זולה ב־88% בערך מאשר בהתחלה, והאיכות נשארה בתוך הגבול שהוגדר.
+
+מה הייתי בודקת לפני שמפעילים עם Claude אמיתי:
+1. שהתשובות עדיין טובות, כי עד עכשיו בדקתי רק במודל מדומה.
+2. כמה שאלות עוברות ל־Sonnet, ומה זה עושה למחיר ולזמן.
+3. שזה עובד גם על שאלות חדשות.
+```
 
 **קישור להשוואת ה־experiments ב־Langfuse (אם יש מפתחות):**
 
